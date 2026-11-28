@@ -2,9 +2,10 @@
 
 // PREPARING ARTICLE FOR XML USED ON FEED
 function strip($text) {
+	$text = (string)$text;
 	$search = array('/\[include\](.*?)\[\/include\]/', '/\[func\](.*?)\[\/func\]/', '/\[break\]/', '/</', '/>/');
 	$replace = array('', '', '', '<', '>');
-	$output = preg_replace($search, $replace, $text);
+	$output = preg_replace($search, $replace, $text) ?? '';
 	$output = stripslashes(strip_tags($output, '<a><img><h1><h2><h3><h4><h5><ul><li><ol><p><hr><br><b><i><strong><em><blockquote>'));
 	return $output;
 }

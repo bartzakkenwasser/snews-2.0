@@ -28,7 +28,8 @@ SET default_storage_engine = INNODB;
 -- Table structure for table `articles`
 -- -----------------------------------------------------------------------------
 
-SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+-- Keep strict mode on, but never let NO_BACKSLASH_ESCAPES break the escaped quotes in this dump.
+SET SQL_MODE = "STRICT_TRANS_TABLES,NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
 
@@ -49,24 +50,24 @@ SET time_zone = "+00:00";
 --
 DROP TABLE IF EXISTS `articles`;
 CREATE TABLE `articles` (
-  `id` int(11) NOT NULL,
+  `id` int NOT NULL,
   `title` varchar(100) DEFAULT NULL,
   `seftitle` varchar(100) DEFAULT NULL,
   `text` longtext DEFAULT NULL,
   `date` datetime DEFAULT NULL,
-  `category` int(8) NOT NULL DEFAULT 0,
-  `position` int(6) DEFAULT NULL,
+  `category` int NOT NULL DEFAULT 0,
+  `position` int DEFAULT NULL,
   `extraid` varchar(8) DEFAULT NULL,
   `page_extra` varchar(8) DEFAULT NULL,
   `displaytitle` char(3) NOT NULL DEFAULT 'YES',
   `displayinfo` char(3) NOT NULL DEFAULT 'YES',
   `commentable` varchar(5) NOT NULL DEFAULT '',
-  `published` int(3) NOT NULL DEFAULT 1,
+  `published` int NOT NULL DEFAULT 1,
   `description_meta` varchar(255) DEFAULT NULL,
   `keywords_meta` varchar(255) DEFAULT NULL,
   `show_on_home` enum('YES','NO') DEFAULT 'YES',
   `show_in_subcats` enum('YES','NO') DEFAULT 'NO',
-  `artorder` smallint(6) NOT NULL DEFAULT 0,
+  `artorder` smallint NOT NULL DEFAULT 0,
   `visible` varchar(6) DEFAULT 'YES',
   `default_page` varchar(6) DEFAULT 'NO'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -86,13 +87,13 @@ INSERT INTO `articles` (`id`, `title`, `seftitle`, `text`, `date`, `category`, `
 
 DROP TABLE IF EXISTS `categories`;
 CREATE TABLE `categories` (
-  `id` int(8) NOT NULL,
+  `id` int NOT NULL,
   `name` varchar(100) NOT NULL,
   `seftitle` varchar(100) NOT NULL,
   `description` varchar(255) NOT NULL,
   `published` varchar(4) NOT NULL DEFAULT 'YES',
-  `catorder` smallint(6) NOT NULL DEFAULT 0,
-  `subcat` int(8) NOT NULL DEFAULT 0
+  `catorder` smallint NOT NULL DEFAULT 0,
+  `subcat` int NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -109,8 +110,8 @@ INSERT INTO `categories` (`id`, `name`, `seftitle`, `description`, `published`, 
 --
 DROP TABLE IF EXISTS `comments`;
 CREATE TABLE `comments` (
-  `id` int(11) NOT NULL,
-  `articleid` int(11) DEFAULT 0,
+  `id` int NOT NULL,
+  `articleid` int DEFAULT 0,
   `name` varchar(50) DEFAULT NULL,
   `url` varchar(100) NOT NULL,
   `comment` text DEFAULT NULL,
@@ -125,7 +126,7 @@ CREATE TABLE `comments` (
 --
 DROP TABLE IF EXISTS `extras`;
 CREATE TABLE `extras` (
-  `id` int(8) NOT NULL,
+  `id` int NOT NULL,
   `name` varchar(40) NOT NULL,
   `seftitle` varchar(100) DEFAULT NULL,
   `description` varchar(100) NOT NULL
@@ -145,7 +146,7 @@ INSERT INTO `extras` (`id`, `name`, `seftitle`, `description`) VALUES
 --
 DROP TABLE IF EXISTS `settings`;
 CREATE TABLE `settings` (
-  `id` int(8) NOT NULL,
+  `id` int NOT NULL,
   `name` varchar(20) NOT NULL,
   `value` varchar(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -233,31 +234,31 @@ ALTER TABLE `settings`
 -- AUTO_INCREMENT for table `articles`
 --
 ALTER TABLE `articles`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `categories`
 --
 ALTER TABLE `categories`
-  MODIFY `id` int(8) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `comments`
 --
 ALTER TABLE `comments`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `extras`
 --
 ALTER TABLE `extras`
-  MODIFY `id` int(8) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `settings`
 --
 ALTER TABLE `settings`
-  MODIFY `id` int(8) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=34;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=34;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

@@ -49,7 +49,7 @@
     RewriteEngine On
 
     # If sNews is installed in a subdirectory, uncomment and change this:
-    # RewriteBase /snews18/
+    # RewriteBase /snews20/
 
     # Block dotfiles and dot-directories: .git, .env, .htaccess, .svn, ...
     # .well-known is excluded so Let's Encrypt HTTP validation still works.

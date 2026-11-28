@@ -2,7 +2,7 @@
 --  sNews 2.0 - security update for an EXISTING database (run it in phpMyAdmin -> SQL)
 --  Does NOT drop or re-create anything. Review each statement before running it.
 -- -----------------------------------------------------------------------------
-USE `snews18`;
+USE `snews20`;
 
 -- 1. Server-side script types must not be uploadable. (The updated PHP code also blocks them,
 --    this removes them from the settings as well. Adjust if you added your own file types.)

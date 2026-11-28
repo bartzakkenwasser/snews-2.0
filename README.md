@@ -13,7 +13,7 @@ sNews consists of the following files:
   - One language file (EN.php)
   - One stylesheet (style.css)
   - One .htaccess file
-  - One SQL file (snews18.sql)
+  - One SQL file (snews20.sql)
   - One javascript file
   - This makes sNews the lightest and one of the most user-friendly CMSs available today.
 
@@ -21,7 +21,7 @@ sNews consists of the following files:
 
   - [Apache Server] with mod_rewrite module enabled
   - One Database with PDO connection: [MySQL] / [sQLite] ...
-  - [PHP] : Hypertext Preprocessor, minimum version 5.1
+  - [PHP] : Hypertext Preprocessor, minimum version 8.1
  
 
 
