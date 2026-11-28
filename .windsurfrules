@@ -1,4 +1,4 @@
-# Projectrichtlijnen voor vBulletin (XAMPP lokaal)
+# Projectrichtlijnen voor snews 2.0 (XAMPP lokaal)
 
 ## Algemene regels
 - Antwoord altijd in het Nederlands.
@@ -7,10 +7,11 @@
 
 ## vBulletin & PHP standaarden
 - Dit project draait lokaal op XAMPP. Houd rekening met de geïnstalleerde PHP- en MySQL-versie.
-- Wijzig nooit zomaar vBulletin core-bestanden tenzij ik daar expliciet om vraag. Werk bij voorkeur met plugins, hooks of aparte maatwerkbestanden.
-- Behoud de bestaande codestijl, inspringing en naamgeving van vBulletin.
-- Controleer bij elke aanpassing op beveiliging (zoals SQL-injectie, XSS en CSRF-tokens van vBulletin).
+- Wijzig nooit zomaar snews 2.0 core-bestanden tenzij ik daar expliciet om vraag. Werk bij voorkeur met plugins, hooks of aparte maatwerkbestanden.
+- Behoud de bestaande codestijl, inspringing en naamgeving van snews 2.0.
+- Controleer bij elke aanpassing op beveiliging (zoals SQL-injectie, XSS en CSRF-tokens van snews 2.0).
 
 ## Werkwijze
 - Lees eerst de relevante bestaande bestanden in de map voordat je nieuwe code schrijft.
 - Maak kleine, overzichtelijke aanpassingen per stap in plaats van grote herschrijvingen in één keer.
+- Gebruik de optie 'Bypass Permissions' ('Auto-Approve')
