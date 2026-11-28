@@ -2611,7 +2611,8 @@ function send_email(array $send_array): bool
         $to = $no_eol((string)($send_array['to'] ?? ''));
         $name = $no_eol((string)($send_array['name'] ?? ''));
         $email = $no_eol((string)($send_array['email'] ?? ''));
-        $url = $no_eol((string)($send_array['url'] ?? ''));
+        // URL's komen alleen in de mailbody voor, niet in headers.
+        $url = (string)($send_array['url'] ?? '');
         $subject = $no_eol((string)($send_array['subject'] ?? ''));
         $message = (string)($send_array['message'] ?? '');
         $comment = (string)($send_array['comment'] ?? '');
