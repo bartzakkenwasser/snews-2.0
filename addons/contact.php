@@ -44,18 +44,18 @@ function public_contact() {
 		$ip = isset($_POST['ip']) && is_string($_POST['ip']) ? $_POST['ip'] : '';
 		$time = isset($_POST['time']) && is_numeric($_POST['time']) ? (int)$_POST['time'] : 0;
 
-		if ($name === '' || mb_strlen($name) > 300 || preg_match('/[\n\r]/', $name)) {
+		if ($name === '' || strlen($name) > 300 || preg_match('/[\n\r]/', $name)) {
 			$name = null;
 		}
-		if ($mail === '' || mb_strlen($mail) < 7 || mb_strlen($mail) > 320 || preg_match('/[\n\r]/', $mail)) {
+		if ($mail === '' || strlen($mail) < 7 || strlen($mail) > 320 || preg_match('/[\n\r]/', $mail)) {
 			$mail = null;
 		}
 		if ($url === '') {
 			$url = null;
-		} else if (mb_strlen($url) < 5 || mb_strlen($url) > 160 || strpos($url, '?') !== false || preg_match('/[\n\r]/', $url)) {
+		} else if (strlen($url) < 5 || strlen($url) > 160 || strpos($url, '?') !== false || preg_match('/[\n\r]/', $url)) {
 			$url = null;
 		}
-		if ($message === '' || mb_strlen($message) < 11 || mb_strlen($message) > 6000) {
+		if ($message === '' || strlen($message) < 11 || strlen($message) > 6000) {
 			$message = null;
 		}
 		$time = ($_SESSION[_SITE.'time'] === $time && (time() - $time) > 10) ? $time : null;
