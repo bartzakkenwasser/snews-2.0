@@ -2,7 +2,7 @@
 --  sNews 2.0 - security update for an EXISTING database (run it in phpMyAdmin -> SQL)
 --  Does NOT drop or re-create anything. Review each statement before running it.
 -- -----------------------------------------------------------------------------
-USE `snews18`;
+USE `snews20`;
 
 -- 1. Server-side script types must not be uploadable. (The updated PHP code also blocks them,
 --    this removes them from the settings as well. Adjust if you added your own file types.)
@@ -20,5 +20,5 @@ UPDATE `settings` SET `value` = 'htm,html,txt,css,js'   WHERE `name` = 'allowed_
 -- 3. A database account for the website that can only do what sNews needs (not "root").
 --    Choose your own long random password, then put the user name and password in config.php.
 -- CREATE USER 'snews_app'@'localhost' IDENTIFIED BY 'PUT-A-LONG-RANDOM-PASSWORD-HERE';
--- GRANT SELECT, INSERT, UPDATE, DELETE ON `snews18`.* TO 'snews_app'@'localhost';
+-- GRANT SELECT, INSERT, UPDATE, DELETE ON `snews20`.* TO 'snews_app'@'localhost';
 -- FLUSH PRIVILEGES;

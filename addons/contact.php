@@ -33,27 +33,34 @@ function public_contact() {
 					</p>
 				</form>
 			</div>';
-	} else
-	if (isset($_SESSION[_SITE.'time'])) {
-		$count = $magic = 0;
-		if (get_magic_quotes_gpc()) {$magic = 1;}
-		foreach ($_POST as $k => $v) {
-			if ($count === 8 ) {die;}
-			if ($magic) {$k = stripslashes($v);}
-			else {$$k = $v;}
-			++$count;
-		}
+	} else if (isset($_SESSION[_SITE.'time'])) {
 		$to = s('website_email');
 		$subject = s('contact_subject');
-		$name = (isset($name[0]) && ! isset($name[300]) ) ? trim($name) : null;
-		$name = ! preg_match('/[\\n\\r]/', $name) ? $name : die;
-		$mail = (isset($email[6]) && ! isset($email[320]) ) ? trim($email) : null;
-		$mail = ! preg_match('/[\\n\\r]/', $mail) ? $mail : die;
-		$url = (isset($weblink[4]) && ! isset($weblink[160]) ) ? trim($weblink) : null;
-		$url = ( strpos($url, '?') === false && ! preg_match('/[\\n\\r]/', $url)) ? $url : null;
-		$message = (isset($message[10]) && ! isset($message[6000]) ) ? strip_tags($message) : null;
-		$time = (isset($_SESSION[_SITE.'time']) && $_SESSION[_SITE.'time'] === (int)$time && (time() - $time) > 10) ? $time : null;
-		if ( isset($ip) && $ip === $_SERVER['REMOTE_ADDR'] && $time
+
+		$name = isset($_POST['name']) && is_string($_POST['name']) ? trim($_POST['name']) : '';
+		$mail = isset($_POST['email']) && is_string($_POST['email']) ? trim($_POST['email']) : '';
+		$url = isset($_POST['weblink']) && is_string($_POST['weblink']) ? trim($_POST['weblink']) : '';
+		$message = isset($_POST['message']) && is_string($_POST['message']) ? trim(strip_tags($_POST['message'])) : '';
+		$ip = isset($_POST['ip']) && is_string($_POST['ip']) ? $_POST['ip'] : '';
+		$time = isset($_POST['time']) && is_numeric($_POST['time']) ? (int)$_POST['time'] : 0;
+
+		if ($name === '' || mb_strlen($name) > 300 || preg_match('/[\n\r]/', $name)) {
+			$name = null;
+		}
+		if ($mail === '' || mb_strlen($mail) < 7 || mb_strlen($mail) > 320 || preg_match('/[\n\r]/', $mail)) {
+			$mail = null;
+		}
+		if ($url === '') {
+			$url = null;
+		} else if (mb_strlen($url) < 5 || mb_strlen($url) > 160 || strpos($url, '?') !== false || preg_match('/[\n\r]/', $url)) {
+			$url = null;
+		}
+		if ($message === '' || mb_strlen($message) < 11 || mb_strlen($message) > 6000) {
+			$message = null;
+		}
+		$time = ($_SESSION[_SITE.'time'] === $time && (time() - $time) > 10) ? $time : null;
+
+		if ($ip !== '' && $ip === ($_SERVER['REMOTE_ADDR'] ?? '') && $time
 			&& $name && $mail && $message && checkMathCaptcha())
 		{
 			unset($_SESSION[_SITE.'time']);

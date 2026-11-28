@@ -7,7 +7,7 @@
 engine = "mysql"
 
 ; Correct DSN with charset
-dsn = "mysql:host=localhost;dbname=snews18;charset=utf8mb4"
+dsn = "mysql:host=localhost;dbname=snews20;charset=utf8mb4"
 
 ; Database User
 user = "root"
