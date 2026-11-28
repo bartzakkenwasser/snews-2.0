@@ -8,7 +8,7 @@ function public_contact() {
 			<div class="contactbox">
 				<h2>'.l('contact').'</h2>
 				<p>'.l('required').'</p>
-				<form method="post" action="'._SITE.'" id="post" accept-charset="UTF-8">
+				<form method="post" action="'._SITE.'contact/'.'" id="post" accept-charset="UTF-8">
 					<p>
 						<label for="name">* ',l('name'),'</label>:<br />
 						<input type="text" name="name" id="name" maxlength="100" class="text" value="" />
