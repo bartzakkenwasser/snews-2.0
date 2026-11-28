@@ -28,6 +28,8 @@ SET default_storage_engine = INNODB;
 -- Table structure for table `articles`
 -- -----------------------------------------------------------------------------
 
+-- Keep strict mode on, but never let NO_BACKSLASH_ESCAPES break the escaped quotes in this dump.
+SET SQL_MODE = "STRICT_TRANS_TABLES,NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
 
